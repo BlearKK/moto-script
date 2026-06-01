@@ -1,0 +1,18 @@
+[Unit]
+Description=MFDS 教習予約 空位提醒 (Bark notify-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mfds
+# 纯提醒模式:发现新空位推 Bark,不下单。间隔 90s(+脚本内 0~20s 抖动)
+ExecStart=/usr/bin/python3 /opt/mfds/mfds_yoyaku.py --notify-only --interval 90
+Restart=always
+RestartSec=30
+# 防火墙/网络抖动导致崩溃时,限制重启风暴
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Install]
+WantedBy=multi-user.target
